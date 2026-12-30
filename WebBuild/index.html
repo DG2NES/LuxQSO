@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuxQSO | Sender einstellen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f4;color:#163338;font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(920px,94%);margin:32px auto}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;font-weight:650}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:20px}
+section,details{background:white;border:1px solid #d5e0df;padding:20px;border-radius:14px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:18px}
+label{display:block;font-weight:600}
+small,footer{display:block;color:#48656b;font-weight:400;font-size:14px}
+input,button,select{font:inherit;color:inherit;padding:9px 13px;border:1px solid #aebfbe;border-radius:8px;background:white}
+input[type=number]{display:block;margin:6px 0;width:100%;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#006c63}
+button,summary{font-weight:600;cursor:pointer}
+.primary{color:white;background:#006c63;border-color:#006c63}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled{box-shadow:0 0 0 3px #00847722}
+#notice{background:#d9eeeb;padding:12px;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+#notice.error,.warn{background:#fff0d9;color:#754208}
+.warn{padding:10px;border-radius:8px}
+meter,progress{width:100%;height:22px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
+.actions{position:sticky;bottom:6px;box-shadow:0 3px 20px #1633381a}
+#board{font-weight:600}
+@media(max-width:620px){.actions{position:static}section,details{padding:14px}button{flex:auto}}
+</style>
+<main>
+<header><h1>LuxQSO</h1><span>ESP32-C3 SuperMini · V0.1 (Vorabversion)</span></header>
+<details id="install" open>
+<summary>Erster Start oder USB-Testfirmware? Hier installieren</summary>
+<p>„Gekoppelt“ bedeutet, dass der Browser den Port schon kennt. Wähle ihn aus und klicke auf „Verbinden“. Zum Einstellen nach der Installation unten „USB verbinden“ wählen.</p>
+<p>Nur für den SuperMini mit 4 MB Flash. Der Vorgang ersetzt die vorhandene Software. Vor dem Update ein Profil sichern. Laserversorgung abklemmen, Board allein per USB anschließen.</p>
+<button id="flash">Firmware V0.1 installieren</button>
+<progress id="progress" max="100" value="0" hidden></progress>
+<pre id="log"></pre>
+</details>
+<section>
+<div class="row"><button id="connect" class="primary">USB verbinden</button><button id="close">Trennen</button><button id="read">Vom Gerät lesen</button><span id="board">Getrennt</span></div>
+<small>Beim Einlesen werden offene Eingaben ersetzt. Zum Ändern PTT und CW loslassen.</small>
+</section>
+<section>
+<h2>Sprache</h2>
+<div id="voice" class="grid"></div>
+<p><button id="meter">Mikrofon prüfen</button> <span id="peak">Spitzenpegel nach Verstärkung</span></p>
+<meter id="bar" min="0" max="100" high="95" optimum="70" value="0"></meter>
+<small>Mit normalem Abstand sprechen. Bei häufiger Begrenzung die Verstärkung senken. Für die Messung zuerst „Ausprobieren“ drücken. Die Messung verwendet die aktiven Werte im Gerät.</small>
+</section>
+<section>
+<h2>Modulation</h2>
+<div id="pwm" class="grid"></div>
+<p id="range"></p>
+<small>Aktiv HIGH, Ruhepegel LOW. Nur Werte innerhalb der Modulspezifikation verwenden. Der Tastgrad beschreibt das elektrische Signal an GPIO7. Die optische Leistung hängt vom Modul ab.</small>
+</section>
+<section>
+<h2>Morsen und Tasten</h2>
+<div id="cw" class="grid"></div>
+<label><input id="monitor" type="checkbox"> Mithörton am Piezo</label>
+<small>Der CW-Ton hat Vorrang vor Sprache. Beim Loslassen endet die jeweilige Tastung sofort beim nächsten Abfragetakt.</small>
+</section>
+<section>
+<h2>Profile</h2>
+<p>Lege Vergleichswerte für verschiedene Module oder Mikrofone als Datei ab. Geladene Profile starten mit gesperrtem Ausgang.</p>
+<div class="row"><button id="export">Eingaben exportieren</button><button id="import">Profil laden</button><input id="file" type="file" accept=".json" hidden><button id="reset">Vorgaben laden</button></div>
+</section>
+<section class="actions">
+<label><input id="enabled" type="checkbox"> Sendeausgang für PTT und CW freigeben</label>
+<p id="active">Gerätestatus unbekannt</p>
+<div class="row"><button id="try">Ausprobieren</button><button class="primary" id="save">Dauerhaft speichern</button></div>
+<small>Ausprobieren gilt bis zum Neustart. Speichern übernimmt alle Eingaben einschließlich der Freigabe. USB trennen beendet die Einstellungssitzung. Der Sender läuft weiter.</small>
+<div id="notice" role="status">Für die erste Installation oben die Firmware öffnen. Bei installierter Sender-Firmware direkt verbinden.</div>
+</section>
+<details><summary>Hilfe zum Anschluss und Abgleich</summary>
+<p>Chrome oder Edge am PC verwenden. Unter Linux in Chrome die Zugriffsrechte auf den seriellen Port prüfen. Andere serielle Monitore schließen. Falls die Installation nicht startet, BOOT halten, RESET kurz drücken, BOOT loslassen und erneut installieren. Nach dem Flashen USB kurz abziehen, wieder einstecken und verbinden.</p>
+<p>Der erste Start dauert etwa zwei Sekunden. Eine freie Platine kann ohne Mikrofon getestet werden. Ein Spitzenpegel von dauerhaft null deutet auf fehlende Mikrofondaten hin. Prüfe SCK 4, WS 5, SD 6 sowie L/R an GND. Die Software kann ein fehlendes Mikrofon nicht zuverlässig erkennen.</p>
+<p>Zum Testen immer nur einen Wert ändern. Bei unverändertem Aufbau die Verständlichkeit am Empfänger vergleichen. Die Frequenz bestimmt den PWM-Träger, die beiden Grenzen bestimmen die Mitte und den nutzbaren Hub. Ein größerer Hub kann hörbar verzerren. Der CW-Hub bezieht sich auf den halben Bereich zwischen den Grenzen.</p>
+<p>Zum Flashen und zum elektrischen Abgleich Laser abklemmen. GPIO7 bei Start und Reset separat prüfen. Die Softwarefreigabe ersetzt keine hardwareseitige Abschaltung.</p>
+</details>
+<footer>Die Seite arbeitet lokal über USB. <details><summary>Bibliotheken und Lizenzen</summary><pre><!--LICENSES--></pre></details></footer>
+</main>
+<!--BUNDLE-->
+</html>

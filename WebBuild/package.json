@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "blueimp-md5": "^2.19.0",
+    "esbuild": "^0.28.2",
+    "esptool-js": "^0.5.7"
+  }
+}

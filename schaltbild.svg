@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+<title>LuxQSO – Verdrahtung des Lichtfunksenders</title>
+<desc>Der ESP32-C3 SuperMini ist mit einem INMP441, PTT und CW, einem passiven Piezo und einem PWM-Ausgang verbunden. Die Anschlussnamen entsprechen der Firmware V0.1.</desc>
+<defs>
+ <g id="gnd" stroke="#264453" fill="none" stroke-width="3">
+  <path d="M0 0v12m-16 0h32m-26 7h20m-14 7h8"/>
+ </g>
+ <g id="terminal" fill="white" stroke="#264453" stroke-width="3"><circle r="6"/></g>
+ <g id="key" stroke="#264453" stroke-width="3" fill="white">
+  <path d="M0 0l44 -23M55 0h50v12"/>
+  <circle r="5"/><circle cx="55" r="5"/>
+  <use href="#gnd" x="105" y="12"/>
+ </g>
+</defs>
+<rect width="1180" height="760" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#153344">
+<g fill="#f3f8f9" stroke="#254958" stroke-width="3">
+ <rect x="418" y="100" width="322" height="558" rx="12"/>
+ <rect x="49" y="312" width="230" height="346" rx="10"/>
+</g>
+<g fill="#174c57">
+ <rect x="418" y="100" width="322" height="90" rx="9"/>
+ <rect x="49" y="312" width="230" height="60" rx="8"/>
+</g>
+<g text-anchor="middle" fill="white" font-weight="bold">
+ <text x="579" y="140" font-size="28">ESP32-C3</text>
+ <text x="579" y="170" font-size="22">SuperMini</text>
+ <text x="164" y="350" font-size="24">INMP441</text>
+</g>
+<g stroke="#254958" fill="none" stroke-width="3" stroke-linejoin="round">
+ <path d="M93 225H418M93 272H418M146 272v10"/>
+ <path d="M279 410H418M279 460H418M279 510H418M279 560H418M279 610H418M143 658v16"/>
+ <path d="M740 225h73v-10h80v20h-80v-10M893 225H1090M1090 312H951M951 312v6"/>
+ <path d="M980 225v24h-10v42h20v-42h-10M980 291v21"/>
+ <path d="M740 410h73v-10h80v20h-80v-10M893 410h63M956 387v46M969 387v46M969 410h76v14"/>
+ <path d="M740 510H910M740 610H910"/>
+</g>
+<g fill="#254958"><circle cx="146" cy="272" r="5"/><circle cx="980" cy="225" r="5"/><circle cx="980" cy="312" r="5"/></g>
+<use href="#terminal" x="93" y="225"/><use href="#terminal" x="93" y="272"/>
+<use href="#terminal" x="1090" y="225"/><use href="#terminal" x="1090" y="312"/>
+<use href="#gnd" x="146" y="282"/><use href="#gnd" x="951" y="318"/><use href="#gnd" x="1045" y="424"/><use href="#gnd" x="143" y="674"/>
+<use href="#key" x="910" y="510"/><use href="#key" x="910" y="610"/>
+<g font-weight="bold">
+ <text x="64" y="145" font-size="25">Versorgung</text>
+ <text x="64" y="176">5 V / 1 A oder USB</text>
+ <text x="782" y="144" font-size="25">PWM-Ausgang</text>
+ <text x="782" y="173">3,3 V, aktiv HIGH</text>
+ <text x="452" y="232">5V</text><text x="452" y="279">GND</text>
+ <text x="452" y="417">3V3</text><text x="452" y="467">GPIO4</text>
+ <text x="452" y="517">GPIO5</text><text x="452" y="567">GPIO6</text><text x="452" y="617">GND</text>
+ <g text-anchor="end">
+ <text x="710" y="232">GPIO7</text><text x="710" y="417">GPIO10</text>
+ <text x="710" y="517">GPIO1</text><text x="710" y="617">GPIO3</text>
+ <text x="252" y="417">VDD</text><text x="252" y="467">SCK</text><text x="252" y="517">WS</text><text x="252" y="567">SD</text><text x="252" y="617">GND</text>
+ </g>
+ <text x="143" y="633" text-anchor="middle">L/R</text>
+</g>
+<g fill="#0c635f" font-size="20">
+ <text x="64" y="211">+5 V</text><text x="64" y="259">GND</text>
+ <text x="853" y="199" text-anchor="middle">R1  330 Ω</text>
+ <text x="1008" y="274">R2  10 kΩ</text>
+ <text x="1110" y="232">PWM</text><text x="1110" y="319">GND</text>
+ <text x="853" y="384" text-anchor="middle">R3  470 Ω</text>
+ <text x="941" y="384">Piezo, passiv</text>
+ <text x="777" y="497">PTT</text><text x="777" y="597">CW</text>
+ <text x="348" y="451" text-anchor="middle">Takt</text>
+ <text x="348" y="501" text-anchor="middle">WS</text>
+ <text x="348" y="551" text-anchor="middle">Daten</text>
+</g>
+<text x="585" y="725" text-anchor="middle" font-size="19">Alle Massepunkte verbinden. Die GPIO-Nummern bezeichnen die Signale am Board.</text>
+</g>
+</svg>
