@@ -4,6 +4,11 @@
 
 LuxQSO ist ein optischer Amateurfunksender für Sprache und Morsezeichen (CW). Ein ESP32-C3 SuperMini liest ein digitales Mikrofon ein und gibt an GPIO7 ein PWM-Signal aus. Damit lässt sich beispielsweise ein LED-Treiber oder ein geeignetes Lasermodul mit Modulationseingang ansteuern.
 
+Achtung bei der Arbeit mit sehr hellen LEDs und Lasern! Geeignete Sicherheitsvorkehrungen treffen! 
+https://www.bfs.de/DE/themen/opt/anwendung-alltag-technik/laser/schutz/schutz-laser.html
+
+Ich empfehle einen Schalter vor der Spannungsversorgung der LED oder des Lasers einzuplanen, da während des Flashens und Konfigurierens Der PWM Ausgang auf HIGH geschaltet werden kann. Erst wenn alles sicher ist das Licht freischalten. 
+
 Mit der [USB-Seite](LuxQSO-USB.html) kannst du die Firmware installieren und den Sender einstellen. Der Sender läuft anschließend ohne PC.
 
 ## Stückliste für einen Sender
@@ -46,6 +51,20 @@ Spannung und Strombedarf der Lichtquelle hängen vom verwendeten Modul ab. Plane
 ## Optionaler Audioverstärker für den CW-Mithörton
 
 Anstelle des passiven Piezos kannst du an GPIO10 eine kleine Audioverstärkerschaltung mit Lautsprecher verwenden. Der Ausgang liefert ein 3,3-V-Rechtecksignal. Ein Tiefpass vor dem Verstärkereingang kann die Oberwellen dämpfen und den Ton weicher klingen lassen. Passe den Eingangspegel an den Verstärker an und berücksichtige dessen Strombedarf bei der Netzteilwahl. Schließe den Lautsprecher nur am Verstärkerausgang an.
+
+### Wenn der Treiber 3,3 V nicht als HIGH erkennt
+
+Prüfe im Datenblatt des Treibers, welchen HIGH-Pegel sein PWM-Eingang
+benötigt. Verträgt der Eingang 5 V, kannst du das Signal von GPIO7
+mit einem 74AHCT125 auf 5-V-Logik umsetzen.
+
+Versorge den 74AHCT125 mit 5 V und verbinde seine Masse mit GND des ESP32.
+Führe das PWM-Signal hinter R1 zum Eingang 1A. R2 bleibt von 1A nach GND
+geschaltet. Lege den Freigabeeingang /1OE auf GND und verbinde den
+Ausgang 1Y mit dem PWM-Eingang des Treibers.
+
+Achte beim Kauf auf **74AHCT125**. Beim ähnlich bezeichneten 74HC125
+ist die Erkennung von 3,3 V als HIGH bei 5 V Versorgung nicht garantiert.
 
 ## Firmware installieren
 
