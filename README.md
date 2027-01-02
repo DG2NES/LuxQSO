@@ -40,6 +40,26 @@ Die Pinnamen entsprechen dem Aufdruck auf den Modulen. Alle GND-Symbole sind mit
 | GPIO7 | Über R1 zum PWM-Eingang, R2 vom Eingang nach GND | 3,3-V-Steuersignal, aktiv HIGH |
 | GPIO10 | Über R3 zum passiven Piezo, zweiter Anschluss an GND | CW-Mithörton |
 
+## Aufbau auf Lochraster
+
+[Lochrasterplan als PDF herunterladen](docs/lochraster/LuxQSO-Lochraster.pdf) – Bauteilseite, gespiegelte Lötseite und Verbindungsliste mit Lochkoordinaten. Für die Passprobe Seite 3 in **tatsächlicher Größe (100 %)** drucken und den 50-mm-Kontrollstrich nachmessen.
+
+Der Entwurf verwendet **24 × 17 Einzelpads im Raster 2,54 mm**. Für den SuperMini brauchst du zwei 8-polige Buchsenleisten mit 15,24 mm Reihenabstand. Eine sechspolige Stiftleiste führt zum Mikrofon. Fünf zweipolige Anschlüsse sind für 5 V, PWM, CW, PTT und Piezo vorgesehen.
+
+### Bauteilseite
+
+Stecke das Board vor dem Löten probeweise auf. Mit USB oben müssen links oben GPIO5 und rechts oben 5V liegen, unten links GPIO21 und unten rechts GPIO0. Verbinde das Mikrofon nach seinem Aufdruck mit der Leiste B2 bis B7. Die Reihenfolge am Mikrofonmodul kann abweichen.
+
+![Bauteilseite mit dem ESP32-C3, R1 bis R3 und sechs Steckanschlüssen](docs/lochraster/bauteilseite.png)
+
+### Lötseite
+
+Drehe die Platine wie eine Buchseite um die senkrechte Achse. Die USB-Kante bleibt oben, Spalte A liegt jetzt rechts. Verlege die farbigen Verbindungen mit isoliertem Draht. Die gestrichelten Linien zeigen die Widerstände auf der Gegenseite. Die Anschlüsse eines Widerstands dürfen keine Drahtbrücke erhalten.
+
+![Gespiegelte Lötseite mit den Drahtwegen und den Masseabzweigen](docs/lochraster/loetseite.png)
+
+**Vor dem Einschalten:** Prüfe den Aufbau stromlos auf Kurzschlüsse zwischen 5V, 3V3 und GND. Die Verbindung von GPIO4 zum Mikrofontakt SCK kannst du zwischen P4 und B5 auf Durchgang prüfen. Lass das Lichtmodul beim ersten Test abgeklemmt.
+
 ## Stromversorgung
 
 Für den SuperMini mit Mikrofon und Piezo empfehlen wir ein Netzteil mit **geregelten 5 V und mindestens 1 A Ausgangsstrom**. In der Empfehlung von 1 A ist bereits Reserve für Lastspitzen enthalten.
